@@ -2,4 +2,5 @@
   <Project Path="Service/Service.csproj" />
   <Project Path="BusinessLogic/BusinessLogic.csproj" />
   <Project Path="Repository/Repository.csproj" />
+  <Project Path="Shared/Shared.csproj" />
 </Solution>
