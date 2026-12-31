@@ -1,0 +1,18 @@
+create table dwm.users(
+id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+email VARCHAR(254) UNIQUE NOT NULL,
+password_hash TEXT NOT NULL,
+first_name VARCHAR(100),
+last_name VARCHAR(100),
+phone_number VARCHAR(20) UNIQUE,
+dob DATE,
+address TEXT,
+status VARCHAR(20) NOT NULL DEFAULT 'active'
+CHECK (status IN ('active', 'blocked', 'closed')),
+failed_login_count INT NOT NULL DEFAULT 0,
+locked_until TIMESTAMPTZ,
+created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX ux_users_email ON dwm.users (lower(email));
